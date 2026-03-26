@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Study Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="header-left">
+    <span class="header-logo">📚</span>
+    <h1>Smart Study Planner</h1>
+  </div>
+  <div class="header-stats">
+    <div class="stat-pill">Subjects: <strong id="stat-subjects">0</strong></div>
+    <div class="stat-pill">Days: <strong id="stat-days">0</strong></div>
+    <div class="stat-pill">Streak: <strong id="stat-streak">0</strong> 🔥</div>
+  </div>
+</header>
+
+<!-- ── Layout ──────────────────────────────────────────────────────────────── -->
+<div class="layout">
+
+  <!-- ── Sidebar ─────────────────────────────────────────────────────────── -->
+  <aside class="sidebar">
+
+    <!-- Add subject form -->
+    <section class="card">
+      <h2 class="card-title">Add Subject</h2>
+
+      <div class="form-group">
+        <label for="subject-name">Subject name</label>
+        <input type="text" id="subject-name" placeholder="e.g. Mathematics" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="subject-hours">Total hours</label>
+          <input type="number" id="subject-hours" min="1" placeholder="20" />
+        </div>
+        <div class="form-group">
+          <label for="subject-deadline">Deadline</label>
+          <input type="date" id="subject-deadline" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Priority</label>
+        <div class="star-row" id="add-priority-select">
+          <span class="star" data-val="1">1</span>
+          <span class="star" data-val="2">2</span>
+          <span class="star" data-val="3" >3</span>
+          <span class="star" data-val="4">4</span>
+          <span class="star" data-val="5">5</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="add-subject-btn">+ Add Subject</button>
+    </section>
+
+    <!-- Settings -->
+    <section class="card">
+      <h2 class="card-title">Settings</h2>
+
+      <div class="setting-row">
+        <label for="hours-slider">Daily study hours</label>
+        <div class="slider-wrap">
+          <input type="range" id="hours-slider" min="1" max="12" value="6" />
+          <span id="hours-label">6h</span>
+        </div>
+      </div>
+
+      <div class="setting-row" style="flex-direction:column;align-items:flex-start;gap:8px;">
+        <label>Break days (click to toggle off)</label>
+        <div class="break-days-row">
+          <button class="break-day-btn" data-dow="0">Sun</button>
+          <button class="break-day-btn" data-dow="1">Mon</button>
+          <button class="break-day-btn" data-dow="2">Tue</button>
+          <button class="break-day-btn" data-dow="3">Wed</button>
+          <button class="break-day-btn" data-dow="4">Thu</button>
+          <button class="break-day-btn" data-dow="5">Fri</button>
+          <button class="break-day-btn" data-dow="6">Sat</button>
+        </div>
+      </div>
+
+      <button class="btn btn-accent btn-block" id="generate-btn" style="margin-top:8px;">⚡ Generate Plan</button>
+    </section>
+
+    <!-- Subject list -->
+    <section class="card">
+      <h2 class="card-title">Subjects</h2>
+      <ul id="subject-list"></ul>
+    </section>
+
+  </aside>
+
+  <!-- ── Main content ─────────────────────────────────────────────────────── -->
+  <main class="main-content">
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="schedule">Schedule</button>
+      <button class="tab-btn" data-tab="analytics">Analytics</button>
+    </div>
+
+    <!-- Schedule panel -->
+    <div class="tab-panel" data-panel="schedule">
+      <div id="urgency-banners"></div>
+      <div id="schedule-container"></div>
+    </div>
+
+    <!-- Analytics panel -->
+    <div class="tab-panel" data-panel="analytics" style="display:none;">
+      <div id="analytics-container"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── Edit modal ───────────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal-card">
+    <h2 class="card-title">Edit Subject</h2>
+
+    <div class="form-group">
+      <label for="edit-name">Subject name</label>
+      <input type="text" id="edit-name" />
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="edit-hours">Total hours</label>
+        <input type="number" id="edit-hours" min="1" />
+      </div>
+      <div class="form-group">
+        <label for="edit-deadline">Deadline</label>
+        <input type="date" id="edit-deadline" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Priority</label>
+      <div class="star-row" id="edit-priority-select">
+        <span class="star" data-val="1">1</span>
+        <span class="star" data-val="2">2</span>
+        <span class="star" data-val="3">3</span>
+        <span class="star" data-val="4">4</span>
+        <span class="star" data-val="5">5</span>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="edit-save-btn">Save changes</button>
+      <button class="btn btn-ghost" id="edit-cancel-btn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
